@@ -2,8 +2,9 @@
 
 Notable changes to Kid Space, newest first. Version numbers match `versionName` in `app/build.gradle.kts`.
 
-## 1.1 (2026-11-13)
+## 1.1 (2026-12-15)
 
+- Before Android's Accessibility settings open, Kid Space now shows a pop-up that explains what app protection does and asks the parent to tap Agree or Decline. Only Agree opens the settings. The "Why this is needed" link is gone because the pop-up always shows that text.
 - Fixed allowed apps closing right after they opened on Samsung phones. Floating helpers such as the edge panel and Game Tools were mistaken for a blocked app.
 - App protection now blocks any app that has an icon in the app drawer and is not on the parent's list. Parts of the phone without an icon, such as permission pop-ups, Google sign-in and crash dialogs, stay open so allowed apps keep working.
 - App installers, Settings, app stores, the file browser and Bixby stay blocked whether or not they have an icon.
