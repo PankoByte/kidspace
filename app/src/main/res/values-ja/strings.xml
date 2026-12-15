@@ -19,7 +19,7 @@
     <string name="guard_stuck">アプリ保護をいったんオフにしてから、もう一度オンにして再接続してください。</string>
     <string name="guard_agree">同意して設定を開く</string>
     <string name="guard_on_title">アプリ保護の準備ができました</string>
-    <string name="guard_why_link">必要な理由</string>
+    <string name="guard_review">次へ</string>
     <string name="guard_why_title">Kid Space に必要な理由</string>
     <string name="guard_why_reason">Android では、どのアプリが開いているかをアプリが知る方法はユーザー補助だけです。Kid Space はこれを、お子さまを選んだアプリの中にとどめるためだけに使います。</string>
     <string name="guard_why_does">キッズモード中にすること</string>
@@ -31,7 +31,8 @@
     <string name="guard_why_never_2">サーバーにデータを送ることはありません</string>
     <string name="guard_why_never_3">インターネットに接続することはありません。インターネットの権限がありません。</string>
     <string name="guard_why_never_4">キッズモードがオフのときは動作しません</string>
-    <string name="guard_why_ok">OK</string>
+    <string name="guard_consent">Kid Space がこの目的でユーザー補助を使うことに同意しますか？</string>
+    <string name="guard_decline">同意しない</string>
     <string name="apps_title">どのアプリを開けるようにしますか？</string>
     <string name="apps_search">アプリを検索</string>
     <string name="apps_search_clear">検索をクリア</string>

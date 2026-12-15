@@ -28,8 +28,10 @@
     <string name="guard_stuck">Switch app protection off, then on again to reconnect.</string>
     <string name="guard_agree">Agree and open settings</string>
     <string name="guard_on_title">App protection is ready</string>
-    <!-- Pop-up behind the "Why this is needed" link on the app protection step. -->
-    <string name="guard_why_link">Why this is needed</string>
+    <!-- Opens the consent pop-up below. Not consent itself. -->
+    <string name="guard_review">Continue</string>
+    <!-- Consent pop-up (Google Play prominent disclosure). Only guard_agree counts as consent. -->
+    <!-- guard_agree and guard_decline must stay two clear, opposite choices. -->
     <string name="guard_why_title">Why Kid Space needs this</string>
     <string name="guard_why_reason">Android only lets an app see which app is open through Accessibility. Kid Space uses it for one job: keeping your child in the apps you chose.</string>
     <string name="guard_why_does">What it does in Kid mode</string>
@@ -41,7 +43,8 @@
     <string name="guard_why_never_2">Never sends anything to any server</string>
     <string name="guard_why_never_3">Never connects to the internet. It has no internet permission.</string>
     <string name="guard_why_never_4">Stays inactive when Kid mode is off</string>
-    <string name="guard_why_ok">Got it</string>
+    <string name="guard_consent">Do you agree to let Kid Space use Accessibility for this?</string>
+    <string name="guard_decline">Decline</string>
 
     <!-- Setup step 3: choose apps -->
     <string name="apps_title">What can they open?</string>

@@ -19,7 +19,7 @@
     <string name="guard_stuck">请先关闭应用保护，再重新开启以重新连接。</string>
     <string name="guard_agree">同意并打开设置</string>
     <string name="guard_on_title">应用保护已就绪</string>
-    <string name="guard_why_link">为什么需要这个</string>
+    <string name="guard_review">继续</string>
     <string name="guard_why_title">Kid Space 为什么需要此权限</string>
     <string name="guard_why_reason">Android 只允许应用通过无障碍功能得知当前打开的是哪个应用。Kid Space 只用它做一件事：让孩子留在你选好的应用里。</string>
     <string name="guard_why_does">在儿童模式下会做什么</string>
@@ -31,7 +31,8 @@
     <string name="guard_why_never_2">绝不向任何服务器发送任何数据</string>
     <string name="guard_why_never_3">绝不联网。它没有联网权限。</string>
     <string name="guard_why_never_4">儿童模式关闭时不会运行</string>
-    <string name="guard_why_ok">知道了</string>
+    <string name="guard_consent">你是否同意 Kid Space 为此使用无障碍功能？</string>
+    <string name="guard_decline">拒绝</string>
     <string name="apps_title">孩子可以打开哪些应用？</string>
     <string name="apps_search">搜索应用</string>
     <string name="apps_search_clear">清除搜索</string>

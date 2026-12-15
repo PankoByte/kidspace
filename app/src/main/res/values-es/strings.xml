@@ -19,7 +19,7 @@
     <string name="guard_stuck">Desactiva la protección de apps y vuelve a activarla para reconectar.</string>
     <string name="guard_agree">Aceptar y abrir ajustes</string>
     <string name="guard_on_title">La protección de apps está lista</string>
-    <string name="guard_why_link">Por qué hace falta</string>
+    <string name="guard_review">Continuar</string>
     <string name="guard_why_title">Por qué Kid Space necesita esto</string>
     <string name="guard_why_reason">Android solo permite a una app ver qué app está abierta mediante Accesibilidad. Kid Space lo usa para una sola tarea: mantener a tu hijo en las apps que elegiste.</string>
     <string name="guard_why_does">Qué hace en el modo niño</string>
@@ -31,7 +31,8 @@
     <string name="guard_why_never_2">Nunca envía nada a ningún servidor</string>
     <string name="guard_why_never_3">Nunca se conecta a internet. No tiene permiso de internet.</string>
     <string name="guard_why_never_4">Permanece inactivo cuando el modo niño está desactivado</string>
-    <string name="guard_why_ok">Entendido</string>
+    <string name="guard_consent">¿Aceptas que Kid Space use Accesibilidad para esto?</string>
+    <string name="guard_decline">Rechazar</string>
     <string name="apps_title">¿Qué puede abrir?</string>
     <string name="apps_search">Buscar apps</string>
     <string name="apps_search_clear">Borrar búsqueda</string>

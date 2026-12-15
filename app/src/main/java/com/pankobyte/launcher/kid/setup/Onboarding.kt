@@ -22,11 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -35,7 +31,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Alignment
@@ -46,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 import com.pankobyte.launcher.LauncherViewModel
 import com.pankobyte.launcher.Onboard
 import com.pankobyte.launcher.R
@@ -56,6 +52,7 @@ import com.pankobyte.launcher.core.theme.LineIcons
 import com.pankobyte.launcher.core.theme.ParentColors
 import com.pankobyte.launcher.core.ui.FlowHeader
 import com.pankobyte.launcher.core.ui.IconBadge
+import com.pankobyte.launcher.core.ui.OutlineButton
 import com.pankobyte.launcher.core.ui.ParentBody
 import com.pankobyte.launcher.core.ui.ParentCard
 import com.pankobyte.launcher.core.ui.ParentScreen
@@ -125,8 +122,8 @@ private fun WelcomeScreen(onNext: () -> Unit) {
 
 /**
  * The one permission Kid mode cannot run without: the Accessibility service that keeps a child
- * inside the approved apps. A visual guide and compact disclosure precede the
- * parent's agreement before Android's settings open. With [step] set it is part of first-run
+ * inside the approved apps. A visual guide, then a disclosure dialog with Agree and Decline,
+ * come before Android's settings open. With [step] set it is part of first-run
  * setup; without, it is opened from the home screen or Settings.
  */
 @Composable
@@ -140,8 +137,17 @@ fun GuardScreen(vm: LauncherViewModel, step: Int?, onBack: () -> Unit, onDone: (
     // During setup, coming back from Android with protection on goes straight to the next step.
     val moveOn by rememberUpdatedState(onDone)
     LaunchedEffect(on) { if (on && step != null) moveOn() }
-    var showWhy by rememberSaveable { mutableStateOf(false) }
-    if (showWhy) GuardWhyDialog(onDismiss = { showWhy = false })
+    var showConsent by rememberSaveable { mutableStateOf(false) }
+    if (showConsent) {
+        GuardConsentDialog(
+            onAgree = {
+                showConsent = false
+                vm.agreeToDisclosure()
+                openSettings(Perms.accessibilityIntent())
+            },
+            onDecline = { showConsent = false },
+        )
+    }
 
     ParentScreen {
         FlowHeader(onBack = onBack, step = step, totalSteps = Onboard.COUNT)
@@ -149,9 +155,7 @@ fun GuardScreen(vm: LauncherViewModel, step: Int?, onBack: () -> Unit, onDone: (
             ParentTitle(stringResource(R.string.guard_title))
             Spacer(Modifier.height(8.dp))
             ParentBody(stringResource(R.string.guard_body))
-            Spacer(Modifier.height(4.dp))
-            WhyLink(onClick = { showWhy = true })
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(16.dp))
             if (on) {
                 ParentCard(background = ParentColors.greenBg, border = ParentColors.green, padding = 16.dp) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -191,43 +195,26 @@ fun GuardScreen(vm: LauncherViewModel, step: Int?, onBack: () -> Unit, onDone: (
             PrimaryButton(stringResource(if (step != null) R.string.guard_continue else R.string.action_done), onDone)
             Spacer(Modifier.height(16.dp))
         } else {
-            PrimaryButton(stringResource(R.string.guard_agree), {
-                vm.agreeToDisclosure()
-                openSettings(Perms.accessibilityIntent())
-            })
+            // Opens the disclosure only. Consent is given inside it, never by this button.
+            PrimaryButton(stringResource(R.string.guard_review), { showConsent = true })
             Spacer(Modifier.height(16.dp))
         }
     }
 }
 
-
-/** Small "Why this is needed" link with an info icon. Opens [GuardWhyDialog]. */
-@Composable
-private fun WhyLink(onClick: () -> Unit) {
-    Row(
-        // Pulled left so the icon, not its touch area, lines up with the text above.
-        Modifier
-            .offset(x = (-8).dp)
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(LineIcons.Info, null, tint = ParentColors.accent, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(8.dp))
-        Text(stringResource(R.string.guard_why_link), color = ParentColors.accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-    }
-}
-
 /**
- * Plain-language answer to "why does Kid Space need Accessibility?": the reason, what the
- * service does, and what it never does. Every line here must stay true to
- * KidGuardAccessibilityService and kid_guard_service.xml (no window content, no internet).
+ * Google Play prominent disclosure for the Accessibility service, shown before Android's settings
+ * open: the reason, what the service does, what it never does, and a consent question with two
+ * buttons. Only Agree counts as consent. Decline, Back and the system back gesture just close it;
+ * tapping outside does nothing, so the parent has to pick one of the two buttons. Every line here
+ * must stay true to KidGuardAccessibilityService and kid_guard_service.xml (no window content,
+ * no internet).
  */
 @Composable
-private fun GuardWhyDialog(onDismiss: () -> Unit) {
+private fun GuardConsentDialog(onAgree: () -> Unit, onDecline: () -> Unit) {
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = onDecline,
+        properties = DialogProperties(dismissOnClickOutside = false),
         containerColor = ParentColors.surface,
         title = {
             Text(stringResource(R.string.guard_why_title), color = ParentColors.ink, fontSize = 21.sp, lineHeight = 27.sp, fontWeight = FontWeight.Bold)
@@ -260,9 +247,24 @@ private fun GuardWhyDialog(onDismiss: () -> Unit) {
                         stringResource(R.string.guard_why_never_4),
                     ),
                 )
+                Spacer(Modifier.height(20.dp))
+                Text(
+                    stringResource(R.string.guard_consent),
+                    color = ParentColors.ink,
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                )
             }
         },
-        confirmButton = { PrimaryButton(stringResource(R.string.guard_why_ok), onDismiss) },
+        // Two full-width buttons, one per choice, as Play requires (a single OK is not consent).
+        confirmButton = {
+            Column(Modifier.fillMaxWidth()) {
+                PrimaryButton(stringResource(R.string.guard_agree), onAgree)
+                Spacer(Modifier.height(10.dp))
+                OutlineButton(stringResource(R.string.guard_decline), onDecline, Modifier.fillMaxWidth().height(52.dp))
+            }
+        },
     )
 }
 

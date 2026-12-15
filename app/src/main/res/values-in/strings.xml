@@ -19,7 +19,7 @@
     <string name="guard_stuck">Matikan perlindungan aplikasi, lalu aktifkan lagi untuk menyambungkan ulang.</string>
     <string name="guard_agree">Setuju dan buka setelan</string>
     <string name="guard_on_title">Perlindungan aplikasi siap</string>
-    <string name="guard_why_link">Mengapa ini diperlukan</string>
+    <string name="guard_review">Lanjutkan</string>
     <string name="guard_why_title">Mengapa Kid Space memerlukan ini</string>
     <string name="guard_why_reason">Android hanya mengizinkan aplikasi melihat aplikasi mana yang terbuka melalui Aksesibilitas. Kid Space menggunakannya untuk satu tugas: menjaga anak Anda tetap di aplikasi yang Anda pilih.</string>
     <string name="guard_why_does">Yang dilakukan di mode anak</string>
@@ -31,7 +31,8 @@
     <string name="guard_why_never_2">Tidak pernah mengirim apa pun ke server mana pun</string>
     <string name="guard_why_never_3">Tidak pernah terhubung ke internet. Tidak punya izin internet.</string>
     <string name="guard_why_never_4">Tetap tidak aktif saat mode anak nonaktif</string>
-    <string name="guard_why_ok">Mengerti</string>
+    <string name="guard_consent">Apakah Anda setuju Kid Space menggunakan Aksesibilitas untuk ini?</string>
+    <string name="guard_decline">Tolak</string>
     <string name="apps_title">Apa yang boleh mereka buka?</string>
     <string name="apps_search">Cari aplikasi</string>
     <string name="apps_search_clear">Hapus pencarian</string>
